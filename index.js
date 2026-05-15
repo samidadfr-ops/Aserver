@@ -3,23 +3,30 @@ const app = express();
 
 const PORT = process.env.PORT || 3000;
 
-// JSON support
 app.use(express.json());
 
-// Test route
+let messages = [];
+
+// تست
 app.get("/", (req, res) => {
     res.send("Server is LIVE 🚀");
 });
 
-// Receive data
-app.post("/send", (req, res) => {
+// دریافت از اپ
+app.post("/sms", (req, res) => {
     const data = req.body;
-    console.log("Message received:", data);
+    console.log("SMS received:", data);
+
+    messages.push(data);
 
     res.json({
-        status: "ok",
-        message: "Data received successfully"
+        status: "ok"
     });
+});
+
+// نمایش در مرورگر
+app.get("/sms", (req, res) => {
+    res.json(messages);
 });
 
 app.listen(PORT, () => {
